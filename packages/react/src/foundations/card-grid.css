@@ -1,14 +1,18 @@
 .aster-card-grid {
   --gap: var(--aster-space-4);
+  container: aster-card-grid / inline-size;
   display: grid;
   gap: var(--gap);
   /* Plans share the full width between them. */
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   list-style: none;
 
-  /* Phones keep their size when there are only a few, with at most four in a row. */
+  /* Phones keep their size when there are only a few, with at most four in a row.
+     Two fit next to each other on a phone screen, as long as each gets 9rem. */
   &[data-card-width="narrow"] {
-    grid-template-columns: repeat(auto-fill, minmax(max(10rem, (100% - 3 * var(--gap)) / 4), 1fr));
+    --two: max(9rem, min(10rem, (100% - var(--gap)) / 2));
+    --four: calc((100% - 3 * var(--gap)) / 4);
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--two), var(--four)), 1fr));
   }
 }
 
