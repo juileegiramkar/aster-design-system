@@ -1,0 +1,10 @@
+#storybook-root,
+.docs-story .innerZoomElementWrapper > div {
+  padding: 1.5rem;
+}
+
+.docs-story {
+  background: var(--aster-color-canvas);
+  color: var(--aster-color-ink);
+  font-family: var(--aster-font-family-sans);
+}
