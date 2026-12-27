@@ -27,9 +27,11 @@ export async function expectNoAxeViolations(page: Page) {
 /** WCAG 1.4.10: at 320px, which is 1280px at 400% zoom, nothing needs sideways scrolling. */
 export async function expectReflow(page: Page) {
   await page.setViewportSize({ width: 320, height: 640 });
+  // The page itself, and anything inside it that scrolls on its own, such as the cart drawer.
   const overflow = await page.evaluate(() => {
-    const surface = document.querySelector("dialog[open]") ?? document.documentElement;
-    return surface.scrollWidth - surface.clientWidth;
+    const scrolls = (element: Element) => ["auto", "scroll"].includes(getComputedStyle(element).overflowX);
+    const surfaces = [document.documentElement, ...[...document.body.querySelectorAll("*")].filter(scrolls)];
+    return Math.max(...surfaces.map((surface) => surface.scrollWidth - surface.clientWidth));
   });
   expect(overflow, "pixels wider than a 320px screen").toBeLessThanOrEqual(0);
 }
