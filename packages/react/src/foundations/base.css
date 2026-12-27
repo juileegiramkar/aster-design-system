@@ -1,0 +1,40 @@
+:where(body) {
+  margin: 0;
+  background: var(--aster-color-canvas);
+  color: var(--aster-color-ink);
+  font-family: var(--aster-font-family-sans);
+  font-size: var(--aster-font-size-md);
+  line-height: 1.5;
+}
+
+:where([class^="aster-"], [class*=" aster-"]) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:where([class^="aster-"], [class*=" aster-"]):focus-visible {
+  outline: 2px solid var(--aster-color-focus);
+  outline-offset: 2px;
+}
+
+.aster-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hidden from view, still read by screen readers. */
+.aster-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
