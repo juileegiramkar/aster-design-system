@@ -1,0 +1,36 @@
+.aster-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--aster-color-control);
+  border-radius: var(--aster-radius-full);
+}
+
+.aster-stepper__button {
+  display: grid;
+  place-items: center;
+  width: var(--aster-size-control-sm);
+  height: var(--aster-size-control-sm);
+  border: 0;
+  border-radius: var(--aster-radius-full);
+  background: transparent;
+  color: var(--aster-color-ink);
+  font: inherit;
+  font-size: var(--aster-font-size-sm);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--aster-color-brand-soft);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.aster-stepper__value {
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--aster-font-weight-medium);
+  text-align: center;
+}
