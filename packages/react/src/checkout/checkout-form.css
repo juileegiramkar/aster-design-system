@@ -1,0 +1,20 @@
+.aster-checkout-form {
+  display: grid;
+  gap: var(--aster-space-8);
+  container-type: inline-size;
+}
+
+.aster-checkout-form__place {
+  display: grid;
+  gap: var(--aster-space-4);
+
+  @container (width >= 34rem) {
+    grid-template-columns: 1fr 11rem 8rem;
+  }
+}
+
+.aster-checkout-form__submit {
+  @container (width >= 34rem) {
+    justify-self: start;
+  }
+}
