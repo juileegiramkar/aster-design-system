@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aster/react": "0.1.0",
+    "@aster/react": "0.1.1",
     "@aster/tokens": "0.1.0",
     "@fontsource-variable/geist": "^6.0.0",
     "react": "^19.3.1",
