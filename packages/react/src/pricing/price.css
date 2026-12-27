@@ -1,0 +1,47 @@
+.aster-price {
+  display: inline-grid;
+  color: var(--aster-color-ink);
+  font-size: var(--aster-font-size-lg);
+  font-variant-numeric: tabular-nums;
+
+  &[data-size="sm"] {
+    font-size: var(--aster-font-size-md);
+  }
+
+  &[data-size="lg"] {
+    font-size: var(--aster-font-size-2xl);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+}
+
+.aster-price__row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--aster-space-2);
+}
+
+.aster-price__now {
+  font-weight: var(--aster-font-weight-bold);
+}
+
+.aster-price__per {
+  color: var(--aster-color-muted);
+  font-size: max(0.45em, var(--aster-font-size-sm));
+  font-weight: var(--aster-font-weight-regular);
+  letter-spacing: 0;
+}
+
+.aster-price__was {
+  color: var(--aster-color-muted);
+  font-size: max(0.5em, var(--aster-font-size-sm));
+  letter-spacing: 0;
+}
+
+.aster-price__note {
+  color: var(--aster-color-muted);
+  font-size: var(--aster-font-size-sm);
+  letter-spacing: 0;
+  line-height: 1.5;
+}

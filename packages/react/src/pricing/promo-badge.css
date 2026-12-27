@@ -1,0 +1,30 @@
+.aster-promo-badge {
+  --badge-fill: var(--aster-color-deal);
+  --badge-text: var(--aster-color-on-deal);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aster-space-1);
+  padding: var(--aster-space-1) var(--aster-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--aster-radius-full);
+  background: var(--badge-fill);
+  color: var(--badge-text);
+  font-size: var(--aster-font-size-xs);
+  font-weight: var(--aster-font-weight-bold);
+  line-height: 1.35;
+
+  &[data-emphasis="soft"] {
+    --badge-fill: var(--aster-color-deal-soft);
+    --badge-text: var(--aster-color-on-deal-soft);
+  }
+
+  &[data-tone="highlight"] {
+    --badge-fill: var(--aster-color-brand);
+    --badge-text: var(--aster-color-on-brand);
+
+    &[data-emphasis="soft"] {
+      --badge-fill: var(--aster-color-brand-soft);
+      --badge-text: var(--aster-color-on-brand-soft);
+    }
+  }
+}
