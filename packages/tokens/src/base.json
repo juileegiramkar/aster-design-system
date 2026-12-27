@@ -1,0 +1,58 @@
+{
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": "0.25rem" },
+    "2": { "$value": "0.5rem" },
+    "3": { "$value": "0.75rem" },
+    "4": { "$value": "1rem" },
+    "5": { "$value": "1.25rem" },
+    "6": { "$value": "1.5rem" },
+    "8": { "$value": "2rem" },
+    "12": { "$value": "3rem" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "$value": "2.75rem",
+      "$description": "Height of buttons and inputs: 44px, above the 24px WCAG 2.2 minimum."
+    },
+    "control-sm": { "$value": "2.25rem", "$description": "Compact controls inside a cart line: 36px." },
+    "check": { "$value": "1.5rem", "$description": "Checkbox and radio: 24px." }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": "0.375rem", "$description": "Chips." },
+    "md": { "$value": "0.75rem", "$description": "Inputs and image wells." },
+    "lg": { "$value": "1.25rem", "$description": "Cards and panels." },
+    "full": { "$value": "999px", "$description": "Buttons and badges." }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": "'Geist Variable', ui-sans-serif, system-ui, sans-serif" }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "0.75rem" },
+      "sm": { "$value": "0.875rem" },
+      "md": { "$value": "1rem" },
+      "lg": { "$value": "1.125rem" },
+      "xl": { "$value": "1.5rem" },
+      "2xl": { "$value": "2.25rem" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "bold": { "$value": 600 }
+    }
+  },
+  "motion": {
+    "$type": "duration",
+    "fast": { "$value": "120ms", "$description": "Hover and press." },
+    "slow": {
+      "$value": "240ms",
+      "$description": "The drawer sliding in. Off when the visitor prefers reduced motion."
+    }
+  }
+}

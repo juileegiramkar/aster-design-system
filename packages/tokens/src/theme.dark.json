@@ -1,0 +1,33 @@
+{
+  "color": {
+    "$type": "color",
+    "canvas": { "$value": "{palette.slate.950}" },
+    "surface": { "$value": "{palette.slate.850}" },
+    "raised": { "$value": "{palette.slate.800}" },
+    "ink": { "$value": "{palette.slate.50}" },
+    "muted": { "$value": "{palette.slate.300}" },
+    "line": { "$value": "{palette.slate.700}" },
+    "control": { "$value": "{palette.slate.400}" },
+    "brand": { "$value": "{palette.brand.500}" },
+    "brand-hover": { "$value": "{palette.brand.600}" },
+    "on-brand": { "$value": "{palette.white}" },
+    "link": { "$value": "{palette.brand.300}" },
+    "brand-soft": { "$value": "{palette.brand.950}" },
+    "on-brand-soft": { "$value": "{palette.brand.200}" },
+    "deal": { "$value": "{palette.coral.400}" },
+    "on-deal": { "$value": "{palette.slate.900}" },
+    "deal-soft": { "$value": "{palette.coral.950}" },
+    "on-deal-soft": { "$value": "{palette.coral.200}" },
+    "success": { "$value": "{palette.green.300}" },
+    "success-soft": { "$value": "{palette.green.950}" },
+    "danger": { "$value": "{palette.red.300}" },
+    "danger-soft": { "$value": "{palette.red.950}" },
+    "focus": { "$value": "{palette.brand.300}" },
+    "scrim": { "$value": "rgba(0, 0, 0, 0.65)" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "card": { "$value": "0 8px 24px rgba(0, 0, 0, 0.45)" },
+    "overlay": { "$value": "0 0 48px rgba(0, 0, 0, 0.6)" }
+  }
+}
