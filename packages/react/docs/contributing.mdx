@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Contributing" />
+
+# Contributing
+
+## Before adding a component
+
+Add it when two pages need it. Until then, keep it in the app that does.
+
+## A component is done when
+
+1. It uses tokens only: no color values in its CSS.
+2. It has a story for each state people can see, with `guidance` filled in.
+3. It is exported from `src/index.ts`. `npm test` then checks that it is documented.
+4. `npm run test:browser` passes, with new screenshots for new stories.
+
+## When a screenshot test fails
+
+`npx playwright show-report` shows the old, the new and the difference. If the change is
+intended, run `npm run test:visual:update` and commit the new images. Reviewers see them in the
+pull request.
+
+Screenshots of the shop's pages fail along with the component's. That is the point: they show which
+pages a change reaches.

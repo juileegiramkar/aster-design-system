@@ -1,0 +1,75 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Getting started" />
+
+# Aster design system
+
+The components, tokens and rules behind the Aster Mobile storefront and checkout.
+
+## Use it in an app
+
+Import the styles once, then use the components anywhere:
+
+```tsx
+import "@aster/react/styles.css";
+import { Button, PlanCard } from "@aster/react";
+
+<PlanCard
+  name="Unlimited Plus"
+  price={{ cents: 7000, note: "per line" }}
+  features={[{ label: "Data", value: "Unlimited" }]}
+  actions={<Button>Choose Unlimited Plus</Button>}
+/>;
+```
+
+The font is not bundled. Load [Geist](https://fontsource.org/fonts/geist) or the system font is used.
+
+## Next.js
+
+Components that only display something, such as `PlanCard`, `DeviceTile` and `Price`, work in
+server components and add no JavaScript to the page. Interactive ones are marked `"use client"`.
+
+Pass `Link` where a component renders a link: `<DeviceTile linkAs={Link} />`, `<Button as={Link} />`.
+
+## Dark theme
+
+Pages follow the visitor's device. To let visitors choose, add a `ThemeToggle`, and apply their
+saved choice before the first paint:
+
+```tsx
+import { themeScript } from "@aster/react";
+
+<head>
+  <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+</head>;
+```
+
+`data-theme="dark"` also works on a single section of a page.
+
+## Tailwind CSS
+
+`@aster/tokens/tailwind.css` turns the color tokens into utilities that follow the theme, such as
+`bg-surface` and `text-muted`. Say where the library's layers go, or Tailwind's reset overrides them:
+
+```css
+@layer theme, base, aster, components, utilities;
+@import "tailwindcss";
+@import "@aster/react/styles.css";
+@import "@aster/tokens/tailwind.css";
+```
+
+## Overriding styles
+
+All styles live in the `aster` cascade layer, so any unlayered rule in an app wins without
+`!important`. If several apps need the same override, change the component instead.
+
+That includes rules for bare elements: an unlayered `a { color: … }` also recolors every `Button`
+that is a link. Put those in a layer before the library's:
+
+```css
+@layer app.elements, aster;
+
+@layer app.elements {
+  a { color: var(--aster-color-link); }
+}
+```

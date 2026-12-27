@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+The target is WCAG 2.2 level AA.
+
+## Checked on every change
+
+| Check | Success criteria | Where |
+| --- | --- | --- |
+| axe rules for WCAG 2.0, 2.1 and 2.2, A and AA, on every story and shop page in both themes | many | `tests/a11y` |
+| Contrast of every token pair in both themes | 1.4.3, 1.4.11 | `packages/tokens/test` |
+| No sideways scrolling at 320px, on every story and shop page | 1.4.10 | `tests/a11y` |
+| Focus is always visible and never hidden behind the sticky header | 2.4.7, 2.4.11 | `tests/a11y` |
+| Targets are at least 24px | 2.5.8 | axe, `tests/a11y` |
+| Cart drawer and checkout form with a keyboard: focus, Escape, errors, announcements | 2.1.1, 2.4.3, 3.3.1, 3.3.7, 4.1.3 | `tests/behavior` |
+
+## Not checked automatically
+
+Automated checks find only part of the problems. Before a release, go through the cart and checkout
+with a screen reader, at 400% zoom, and in Windows high contrast mode.
+
+## What apps still have to do
+
+- One `h1` per page, and a `headingLevel` that follows it.
+- A page title and a skip link.
+- An `alt` text where an image says something the text does not.

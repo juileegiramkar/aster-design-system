@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { BaseTable, ColorTable } from "./token-table.tsx";
+
+<Meta title="Guides/Design tokens" />
+
+# Design tokens
+
+Tokens are named after their job, not their look: `color-deal`, not `coral`. That is what lets one
+component work in both themes. The palette behind them is not available to apps on purpose.
+
+They are defined in `packages/tokens/src` and built with Style Dictionary into CSS variables, a
+Tailwind theme, typed JavaScript and JSON.
+
+## Color
+
+<ColorTable />
+
+Every text and background pair used here is tested at 4.5:1, and every control edge at 3:1, in both
+themes.
+
+## Spacing
+
+<BaseTable prefix="space" />
+
+## Sizes
+
+<BaseTable prefix="size" />
+
+## Corners
+
+<BaseTable prefix="radius" />
+
+## Type
+
+<BaseTable prefix="font" />
+
+## Motion
+
+<BaseTable prefix="motion" />
