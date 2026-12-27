@@ -69,15 +69,17 @@ export function RadioGroup({
                 aria-describedby={option.hint || option.aside ? detailId : undefined}
                 className="aster-choice__input"
               />
-              <span id={labelId} className="aster-choice__label">
-                {option.label}
-              </span>
-              {(option.hint || option.aside) && (
-                <span id={detailId} className="aster-radio-group__detail">
-                  {option.hint && <span className="aster-field__hint">{option.hint}</span>}
-                  {option.aside && <span className="aster-radio-group__aside">{option.aside}</span>}
+              <span className="aster-radio-group__text">
+                <span id={labelId} className="aster-choice__label">
+                  {option.label}
                 </span>
-              )}
+                {(option.hint || option.aside) && (
+                  <span id={detailId} className="aster-radio-group__detail">
+                    {option.hint && <span className="aster-field__hint">{option.hint}</span>}
+                    {option.aside && <span className="aster-radio-group__aside">{option.aside}</span>}
+                  </span>
+                )}
+              </span>
             </label>
           );
         })}

@@ -47,6 +47,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const Narrow: Story = {
+  args: {
+    legend: "Payment",
+    name: "payment",
+    defaultValue: "monthly",
+    options: [
+      { value: "monthly", label: "Pay monthly", hint: "$0 down, 0% APR for 24 months", aside: "$34.59/mo" },
+      { value: "full", label: "Pay in full", hint: "One payment at checkout", aside: "$829.99" },
+      { value: "later", label: "Decide later" },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 328, maxWidth: "100%" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
 export const Inline: Story = {
   args: {
     inline: true,
