@@ -1,0 +1,59 @@
+{
+  "name": "aster-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "storybook": "npm run build:lib && npm run storybook -w @aster/react",
+    "shop": "npm run build:lib && npm run dev -w @aster/shop",
+    "build": "npm run build:lib && npm run build:storybook && npm run build -w @aster/shop",
+    "build:lib": "npm run build -w @aster/tokens && npm run build -w @aster/react",
+    "build:storybook": "npm run build:storybook -w @aster/react",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "test:a11y": "playwright test --project=a11y",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@storybook/addon-a11y": "11.1.0",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/react-vite": "11.1.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "lightningcss": "1.33.0",
+    "prettier": "3.10.3",
+    "storybook": "11.1.0",
+    "style-dictionary": "5.8.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0",
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
+}
