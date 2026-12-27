@@ -33,6 +33,11 @@
   margin-top: var(--aster-space-1);
   color: var(--aster-color-muted);
   font-size: var(--aster-font-size-sm);
+
+  /* Next to other plans, a short tagline takes two lines as well, so prices line up. */
+  @container aster-card-grid (width >= 33rem) {
+    min-height: 2lh;
+  }
 }
 
 .aster-plan-card__price {
