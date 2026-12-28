@@ -112,9 +112,8 @@
 
 .aster-radio-group__option {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--aster-space-3);
+  gap: var(--aster-space-3);
   min-height: var(--aster-size-control);
   padding: var(--aster-space-3) var(--aster-space-4);
   border: 1px solid var(--aster-color-control);
@@ -127,6 +126,16 @@
     background: var(--aster-color-brand-soft);
     box-shadow: inset 0 0 0 1px var(--aster-color-brand);
   }
+}
+
+/* The hint and price move under the label together when they do not fit next to it. */
+.aster-radio-group__text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--aster-space-3);
+  min-width: 0;
 
   & > .aster-choice__label {
     font-weight: var(--aster-font-weight-medium);
@@ -135,8 +144,7 @@
 
 .aster-radio-group__detail {
   display: flex;
-  flex: 1;
-  flex-wrap: wrap;
+  flex: 1 1 auto;
   align-items: baseline;
   gap: 0 var(--aster-space-3);
 }

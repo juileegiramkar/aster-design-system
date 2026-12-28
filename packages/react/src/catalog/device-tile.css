@@ -11,6 +11,10 @@
   background: var(--aster-color-raised);
   transition: box-shadow var(--aster-motion-fast);
 
+  @container aster-card-grid (width < 24rem) {
+    padding: var(--aster-space-3);
+  }
+
   &:has(.aster-device-tile__link:hover) {
     box-shadow: var(--aster-shadow-card);
   }
@@ -24,6 +28,7 @@
 
 .aster-device-tile__media {
   position: relative;
+  container: aster-device-tile-media / inline-size;
   display: grid;
   place-items: center;
   align-self: stretch;
@@ -33,6 +38,11 @@
   overflow: hidden;
   border-radius: var(--aster-radius-md);
   background: var(--aster-color-surface);
+
+  /* On a phone the image gets more room than the text. */
+  @container aster-card-grid (width < 24rem) {
+    margin: calc(-1 * var(--aster-space-1)) calc(-1 * var(--aster-space-1)) var(--aster-space-1);
+  }
 
   & > :is(img, svg) {
     max-width: 100%;
@@ -49,6 +59,19 @@
 .aster-device-tile__promo {
   position: absolute;
   inset: var(--aster-space-2) var(--aster-space-2) auto;
+
+  /* Keeps the offer on one line, so it does not cover the phone. */
+  @container aster-device-tile-media (width < 9rem) {
+    inset: var(--aster-space-1) var(--aster-space-1) auto;
+
+    & > .aster-promo-badge {
+      padding-inline: calc(1.5 * var(--aster-space-1));
+
+      & > .aster-icon {
+        display: none;
+      }
+    }
+  }
 }
 
 .aster-device-tile__brand {
